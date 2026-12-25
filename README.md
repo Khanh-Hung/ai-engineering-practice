@@ -1,0 +1,9 @@
+# AI Engineering Practice
+
+Tổng hợp bài thực hành theo từng checkpoint trong lộ trình **AI Engineering**.
+
+## Danh sách bài nộp
+
+| Checkpoint | Module | Thư mục | Trạng thái |
+| :--- | :--- | :--- | :--- |
+| **P01** | M1 · Prompting — Instruction & Context Design | [`P01_Instruction_Context_Design/`](./P01_Instruction_Context_Design) | Pass 5/5 (100%) |

@@ -1,0 +1,113 @@
+[
+  {
+    "ticket_id": "TCK-001",
+    "summary": "Allow registered users to reset their password using a 15-minute one-time email link while preventing account enumeration.",
+    "status": "ready",
+    "acceptance_criteria": [
+      {
+        "id": "AC-1",
+        "type": "functional",
+        "statement": "When a registered user submits their email on /forgot-password, the system sends a one-time password reset link that expires after 15 minutes.",
+        "source_quote": "When the user submits their email on /forgot-password, the system sends a one-time reset link valid for 15 minutes."
+      },
+      {
+        "id": "AC-2",
+        "type": "security",
+        "statement": "When a submitted email does not exist in the system, the UI displays the exact generic message 'If the email exists, a reset link has been sent' to prevent account enumeration.",
+        "source_quote": "If the email does not exist in the system, show the exact same generic message 'If the email exists, a reset link has been sent' to prevent account enumeration."
+      },
+      {
+        "id": "AC-3",
+        "type": "validation",
+        "statement": "Accessing a reset link that has already been used or has expired returns an error page containing a button to request a new reset link.",
+        "source_quote": "Once used or expired, the link must return an error page with a button to request a new link."
+      }
+    ],
+    "open_questions": []
+  },
+  {
+    "ticket_id": "TCK-002",
+    "summary": "Cho phép role Admin và Finance xuất tối đa 10.000 dòng giao dịch mới nhất ra file CSV UTF-8 và chặn các role khác bằng HTTP 403.",
+    "status": "ready",
+    "acceptance_criteria": [
+      {
+        "id": "AC-1",
+        "type": "functional",
+        "statement": "Khi người dùng bấm nút 'Export CSV' trên màn hình Transactions, hệ thống tải về file CSV mã hóa UTF-8 gồm các cột: date, transaction_id, amount, currency, status.",
+        "source_quote": "User bấm nút 'Export CSV' trên màn hình Transactions thì tải về file UTF-8 có cột: date, transaction_id, amount, currency, status."
+      },
+      {
+        "id": "AC-2",
+        "type": "validation",
+        "statement": "Khi số lượng dòng vượt quá 10.000, hệ thống chỉ xuất 10.000 dòng mới nhất và hiển thị thông báo cảnh báo cho người dùng.",
+        "source_quote": "Nếu số dòng > 10.000 thì chỉ export 10.000 dòng mới nhất và hiện cảnh báo."
+      },
+      {
+        "id": "AC-3",
+        "type": "security",
+        "statement": "Chỉ người dùng thuộc role Admin và Finance mới nhìn thấy nút 'Export CSV'; các role khác gọi trực tiếp API export phải nhận về mã lỗi HTTP 403.",
+        "source_quote": "Chỉ role Admin và Finance mới thấy nút này; các role khác gọi API trực tiếp phải trả về HTTP 403."
+      }
+    ],
+    "open_questions": []
+  },
+  {
+    "ticket_id": "TCK-003",
+    "summary": "Optimize loading speed of the main analytics dashboard, but target metrics and scope are undefined.",
+    "status": "needs_clarification",
+    "acceptance_criteria": [],
+    "open_questions": [
+      "What is the target load time (e.g., p95 page load or API response time in seconds) that defines 'fast enough'?",
+      "Which specific dashboard widgets, queries, or user segments are experiencing slowness?",
+      "If caching is added, what data freshness/TTL and cache invalidation rules are acceptable?"
+    ]
+  },
+  {
+    "ticket_id": "TCK-004",
+    "summary": "Enable HR admins to bulk-import users via CSV (up to 5 MB) with partial success, duplicate reporting, and a 10-second SLA for 500 rows, excluding SSO mapping.",
+    "status": "ready",
+    "acceptance_criteria": [
+      {
+        "id": "AC-1",
+        "type": "functional",
+        "statement": "HR admins can upload a .csv file up to 5 MB containing the columns email, full_name, and department.",
+        "source_quote": "HR admins can upload a .csv file up to 5 MB containing email, full_name, department."
+      },
+      {
+        "id": "AC-2",
+        "type": "validation",
+        "statement": "Duplicate emails within the uploaded file or already existing in the database are skipped and listed in a downloadable error summary CSV.",
+        "source_quote": "Duplicate emails in the file or already in DB must be skipped and listed in a downloadable error summary CSV."
+      },
+      {
+        "id": "AC-3",
+        "type": "functional",
+        "statement": "Valid rows in the uploaded CSV are still imported even when other rows are skipped (partial success).",
+        "source_quote": "Valid rows should still be imported (partial success)."
+      },
+      {
+        "id": "AC-4",
+        "type": "performance",
+        "statement": "The import endpoint must finish processing 500 rows within 10 seconds under normal load.",
+        "source_quote": "The import endpoint must finish processing 500 rows within 10 seconds under normal load."
+      }
+    ],
+    "open_questions": []
+  },
+  {
+    "ticket_id": "TCK-005",
+    "summary": "Deliver high-priority incident notifications via email within 30 seconds, with an unresolved SLA conflict for Slack (30 seconds vs. 5 minutes).",
+    "status": "needs_clarification",
+    "acceptance_criteria": [
+      {
+        "id": "AC-1",
+        "type": "performance",
+        "statement": "High-priority incident notifications via email must be delivered within 30 seconds.",
+        "source_quote": "Notifications for high-priority incidents must be delivered within 30 seconds via email and Slack."
+      }
+    ],
+    "open_questions": [
+      "Can the Product Owner confirm whether the Slack delivery SLA for high-priority incidents should remain 30 seconds or be relaxed to up to 5 minutes due to rate limits?"
+    ]
+  }
+]

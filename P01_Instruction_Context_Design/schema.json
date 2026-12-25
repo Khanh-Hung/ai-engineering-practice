@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExtractedAcceptanceCriteria",
+  "type": "object",
+  "required": [
+    "ticket_id",
+    "summary",
+    "status",
+    "acceptance_criteria",
+    "open_questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "description": "ID của ticket, ví dụ: TCK-001"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Tóm tắt 1 câu yêu cầu chính của ticket"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ready", "needs_clarification"],
+      "description": "ready nếu đủ thông tin rõ ràng để test/code; needs_clarification nếu thiếu hoặc mâu thuẫn"
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "statement", "source_quote"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Ví dụ: AC-1, AC-2"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["functional", "validation", "security", "performance", "unknown"]
+          },
+          "statement": {
+            "type": "string",
+            "description": "Tiêu chí chấp nhận viết rõ, kiểm thử được"
+          },
+          "source_quote": {
+            "type": "string",
+            "description": "Trích dẫn nguyên văn từ nội dung ticket chứng minh tiêu chí này"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Các điểm chưa rõ, mâu thuẫn hoặc thiếu thông tin cần hỏi lại PO/BA"
+    }
+  }
+}

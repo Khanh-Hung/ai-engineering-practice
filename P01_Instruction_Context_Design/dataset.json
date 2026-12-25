@@ -1,0 +1,27 @@
+[
+  {
+    "ticket_id": "TCK-001",
+    "title": "Password reset link expiration",
+    "body": "As a registered user, I want to reset my password via email. When the user submits their email on /forgot-password, the system sends a one-time reset link valid for 15 minutes. If the email does not exist in the system, show the exact same generic message 'If the email exists, a reset link has been sent' to prevent account enumeration. Once used or expired, the link must return an error page with a button to request a new link."
+  },
+  {
+    "ticket_id": "TCK-002",
+    "title": "Export report to CSV",
+    "body": "User bấm nút 'Export CSV' trên màn hình Transactions thì tải về file UTF-8 có cột: date, transaction_id, amount, currency, status. Nếu số dòng > 10.000 thì chỉ export 10.000 dòng mới nhất và hiện cảnh báo. Chỉ role Admin và Finance mới thấy nút này; các role khác gọi API trực tiếp phải trả về HTTP 403."
+  },
+  {
+    "ticket_id": "TCK-003",
+    "title": "Improve dashboard speed",
+    "body": "Customers are complaining that the main analytics dashboard feels slow lately. Please optimize it so it loads fast enough for everyone. Maybe add caching or something."
+  },
+  {
+    "ticket_id": "TCK-004",
+    "title": "Bulk user import with noise/comments",
+    "body": "Meeting note (12/10): Lan said marketing wants a nice UI. Minh mentioned we used to have Excel import in v1 but dropped it. Anyway, for v2 scope: HR admins can upload a .csv file up to 5 MB containing email, full_name, department. Duplicate emails in the file or already in DB must be skipped and listed in a downloadable error summary CSV. Valid rows should still be imported (partial success). The import endpoint must finish processing 500 rows within 10 seconds under normal load. Reminder: Q4 townhall is next Friday, please RSVP by Wednesday. Also do NOT add SSO mapping in this ticket."
+  },
+  {
+    "ticket_id": "TCK-005",
+    "title": "Conflicting SLA requirement",
+    "body": "Notifications for high-priority incidents must be delivered within 30 seconds via email and Slack. Note from ops lead below: 'Actually we can accept up to 5 minutes delay for Slack because of rate limits.' No confirmation yet from the product owner."
+  }
+]
