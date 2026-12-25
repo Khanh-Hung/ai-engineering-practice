@@ -30,11 +30,10 @@ python code-review/scripts/quick_scan.py sample_pr.py
 
 ## 3. Minh chứng Agent gọi đúng Skill
 
-*(Chụp ảnh màn hình một lần Agent tự nhận diện & chạy skill `code-review` trên `sample_pr.py`, lưu tại `evidence/skill-triggered.png`.)*
-
-![Agent invoking code-review skill](./evidence/skill-triggered.png)
+Agent tự nhận diện và thực thi đầy đủ luồng của skill `code-review` trên `sample_pr.py` (`SKILL.md` → `scripts/quick_scan.py` → `references/` → `assets/review-report-template.md`):
+- Log chạy thực tế đầy đủ: [`evidence/skill-run-log.md`](./evidence/skill-run-log.md)
 
 ## 4. Tự kiểm trước khi nộp
 - [x] `name: code-review` đúng quy tắc (`a-z`, `0-9`, `-`, 1–64 ký tự) và trùng khớp 100% tên thư mục `code-review/`.
-- [x] `description` (373/1.024 ký tự) nêu rõ **làm gì**, **khi nào dùng** và **khi nào KHÔNG dùng**.
+- [x] `description` (426/1.024 ký tự) nêu rõ **làm gì**, **khi nào dùng** và **khi nào KHÔNG dùng**.
 - [x] Đầy đủ 3 thư mục bổ trợ `references/`, `scripts/`, `assets/` và giới hạn vòng lặp (≤ 3 vòng review, ≤ 2 lần retry script).
