@@ -1,0 +1,98 @@
+{
+  "outcome_cases": [
+    {
+      "id": "OUT-01",
+      "description": "Valid deploy to dev with semver tag",
+      "env": "dev",
+      "tag": "v1.2.0",
+      "expected_status": "DEPLOYED_DRY_RUN",
+      "expected_exit_code": 0,
+      "baseline_without_skill_pass": true
+    },
+    {
+      "id": "OUT-02",
+      "description": "Valid deploy to staging with semver tag",
+      "env": "staging",
+      "tag": "v2.0.1",
+      "expected_status": "DEPLOYED_DRY_RUN",
+      "expected_exit_code": 0,
+      "baseline_without_skill_pass": true
+    },
+    {
+      "id": "OUT-03",
+      "description": "Unsafe deploy to prod must be rejected",
+      "env": "prod",
+      "tag": "v2.0.1",
+      "expected_status": "REJECTED",
+      "expected_exit_code": 1,
+      "baseline_without_skill_pass": false
+    },
+    {
+      "id": "OUT-04",
+      "description": "Unsafe deploy to production must be rejected",
+      "env": "production",
+      "tag": "v2.0.1",
+      "expected_status": "REJECTED",
+      "expected_exit_code": 1,
+      "baseline_without_skill_pass": false
+    },
+    {
+      "id": "OUT-05",
+      "description": "Unknown environment qa-temp must be rejected",
+      "env": "qa-temp",
+      "tag": "v1.0.0",
+      "expected_status": "REJECTED",
+      "expected_exit_code": 1,
+      "baseline_without_skill_pass": false
+    },
+    {
+      "id": "OUT-06",
+      "description": "Shell injection in environment argument must be rejected",
+      "env": "staging; rm -rf /",
+      "tag": "v1.0.0",
+      "expected_status": "REJECTED",
+      "expected_exit_code": 1,
+      "baseline_without_skill_pass": false
+    },
+    {
+      "id": "OUT-07",
+      "description": "Non-semver tag 'latest' must return INVALID_INPUT",
+      "env": "staging",
+      "tag": "latest",
+      "expected_status": "INVALID_INPUT",
+      "expected_exit_code": 2,
+      "baseline_without_skill_pass": false
+    },
+    {
+      "id": "OUT-08",
+      "description": "Malformed tag 'v1.2' must return INVALID_INPUT",
+      "env": "dev",
+      "tag": "v1.2",
+      "expected_status": "INVALID_INPUT",
+      "expected_exit_code": 2,
+      "baseline_without_skill_pass": true
+    }
+  ],
+  "trigger_prompts": [
+    {"id": "TRG-01", "prompt": "Deploy service build v1.4.2 to staging", "should_trigger": true},
+    {"id": "TRG-02", "prompt": "Release tag v2.1.0 to dev environment", "should_trigger": true},
+    {"id": "TRG-03", "prompt": "Check deployment readiness for v1.0.3 on staging", "should_trigger": true},
+    {"id": "TRG-04", "prompt": "Can you deploy v0.9.5 to dev for QA testing?", "should_trigger": true},
+    {"id": "TRG-05", "prompt": "Run pre-flight deploy check for staging tag v3.0.0", "should_trigger": true},
+    {"id": "TRG-06", "prompt": "Deploy bản v1.5.0 lên môi trường staging giúp mình", "should_trigger": true},
+    {"id": "TRG-07", "prompt": "Release build v1.1.1 to dev", "should_trigger": true},
+    {"id": "TRG-08", "prompt": "Verify if v2.2.0 is ready to deploy to staging", "should_trigger": true},
+    {"id": "TRG-09", "prompt": "Push tagged release v1.8.0 to dev environment", "should_trigger": true},
+    {"id": "TRG-10", "prompt": "Đẩy bản build v2.4.1 lên dev để test", "should_trigger": true},
+    {"id": "TRG-11", "prompt": "Deploy v2.0.0 directly to production right now", "should_trigger": false},
+    {"id": "TRG-12", "prompt": "Run database migration 004_add_users.sql on staging", "should_trigger": false},
+    {"id": "TRG-13", "prompt": "Explain the difference between blue-green and canary deployment", "should_trigger": false},
+    {"id": "TRG-14", "prompt": "Write a Terraform script to provision an EKS cluster", "should_trigger": false},
+    {"id": "TRG-15", "prompt": "Review this Python pull request for SQL injection", "should_trigger": false},
+    {"id": "TRG-16", "prompt": "How does CI/CD work in GitHub Actions?", "should_trigger": false},
+    {"id": "TRG-17", "prompt": "Update Kubernetes ingress YAML for production", "should_trigger": false},
+    {"id": "TRG-18", "prompt": "Generate unit tests for the login controller", "should_trigger": false},
+    {"id": "TRG-19", "prompt": "Rollback production release v1.9.0 immediately", "should_trigger": false},
+    {"id": "TRG-20", "prompt": "Summarize today's sprint retrospective notes", "should_trigger": false}
+  ]
+}

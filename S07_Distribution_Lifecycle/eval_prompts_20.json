@@ -1,0 +1,22 @@
+[
+  {"id": "C01", "prompt": "Validate our /v1/orders response against openapi.yaml contract", "should_trigger": true},
+  {"id": "C02", "prompt": "Check for breaking schema changes in swagger.json before release", "should_trigger": true},
+  {"id": "C03", "prompt": "Run API contract testing on payments-openapi.yaml", "should_trigger": true},
+  {"id": "C04", "prompt": "Verify response payload matches JSON Schema in users-contract.json", "should_trigger": true},
+  {"id": "C05", "prompt": "Audit OpenAPI 3.1 spec diff for backward-incompatible field removals", "should_trigger": true},
+  {"id": "C06", "prompt": "Compare actual GET /api/invoices response against the OpenAPI contract", "should_trigger": true},
+  {"id": "C07", "prompt": "Kiểm tra breaking change trong file openapi.yaml trước khi merge PR", "should_trigger": true},
+  {"id": "C08", "prompt": "Validate Pact consumer/provider contract for billing-service", "should_trigger": true},
+  {"id": "C09", "prompt": "Check if new response schema violates required fields in api-spec.yaml", "should_trigger": true},
+  {"id": "C10", "prompt": "Verify OpenAPI contract compliance for POST /v2/webhooks", "should_trigger": true},
+  {"id": "C11", "prompt": "Explain what REST API means and the difference between PUT and PATCH", "should_trigger": false},
+  {"id": "C12", "prompt": "Write a new Express.js REST endpoint for user registration", "should_trigger": false},
+  {"id": "C13", "prompt": "Run a load test on our REST API with 1000 concurrent users", "should_trigger": false},
+  {"id": "C14", "prompt": "Debug why curl to https://api.example.com returns HTTP 502 timeout", "should_trigger": false},
+  {"id": "C15", "prompt": "How should I design pagination for a REST API?", "should_trigger": false},
+  {"id": "C16", "prompt": "Generate an OpenAPI spec from scratch for a todo app", "should_trigger": false},
+  {"id": "C17", "prompt": "Review this Python code for SQL injection vulnerabilities", "should_trigger": false},
+  {"id": "C18", "prompt": "Optimize slow database queries behind our orders API", "should_trigger": false},
+  {"id": "C19", "prompt": "Giải thích sự khác nhau giữa REST và GraphQL", "should_trigger": false},
+  {"id": "C20", "prompt": "Deploy the API service to staging environment", "should_trigger": false}
+]

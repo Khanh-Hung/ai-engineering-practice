@@ -1,0 +1,46 @@
+[
+  {
+    "id": "TC-01",
+    "title": "Reset password with valid registered email",
+    "category": "positive",
+    "preconditions": "User account exists with verified email.",
+    "steps": [
+      "Open /forgot-password",
+      "Enter registered email",
+      "Click Submit"
+    ],
+    "expected_result": "System sends one-time reset link valid for 15 minutes."
+  },
+  {
+    "id": "TC-02",
+    "title": "Submit unregistered email shows generic message",
+    "category": "negative",
+    "preconditions": "Email does not exist in database.",
+    "steps": [
+      "Open /forgot-password",
+      "Enter unknown@example.com",
+      "Click Submit"
+    ],
+    "expected_result": "Shows generic message 'If the email exists, a reset link has been sent'."
+  },
+  {
+    "id": "TC-03",
+    "title": "Reusing already-used reset link fails",
+    "category": "negative",
+    "preconditions": "Reset link was already consumed once.",
+    "steps": [
+      "Open previously used reset URL"
+    ],
+    "expected_result": "Error page shown with button to request a new link."
+  },
+  {
+    "id": "TC-04",
+    "title": "Reset link expired at 15 minutes 1 second",
+    "category": "boundary",
+    "preconditions": "Reset link was generated 15m01s ago.",
+    "steps": [
+      "Open expired reset URL"
+    ],
+    "expected_result": "Link rejected; error page offers button to request a new link."
+  }
+]
