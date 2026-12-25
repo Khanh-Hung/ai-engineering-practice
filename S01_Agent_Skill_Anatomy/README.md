@@ -33,6 +33,9 @@ python code-review/scripts/quick_scan.py sample_pr.py
 Agent tự nhận diện và thực thi đầy đủ luồng của skill `code-review` trên `sample_pr.py` (`SKILL.md` → `scripts/quick_scan.py` → `references/` → `assets/review-report-template.md`):
 - Log chạy thực tế đầy đủ: [`evidence/skill-run-log.md`](./evidence/skill-run-log.md)
 
+![Agent invoking code-review skill - part 1](./evidence/skill-triggered-1.jpg)
+![Agent invoking code-review skill - part 2](./evidence/skill-triggered-2.jpg)
+
 ## 4. Tự kiểm trước khi nộp
 - [x] `name: code-review` đúng quy tắc (`a-z`, `0-9`, `-`, 1–64 ký tự) và trùng khớp 100% tên thư mục `code-review/`.
 - [x] `description` (426/1.024 ký tự) nêu rõ **làm gì**, **khi nào dùng** và **khi nào KHÔNG dùng**.
