@@ -1,0 +1,112 @@
+[
+  {
+    "bug_id": "BUG-101",
+    "title": "JWT secret leaked in client-side JS bundle",
+    "body": "Inspecting main.bundle.js in Chrome DevTools reveals the production JWT_SIGNING_SECRET hardcoded in plain text, allowing anyone to forge admin tokens.",
+    "expected": {
+      "category": "security",
+      "severity": "critical",
+      "assigned_team": "security",
+      "needs_more_info": false
+    }
+  },
+  {
+    "bug_id": "BUG-102",
+    "title": "Double charge when clicking Pay button twice",
+    "body": "Khi user bấm nhanh nút 'Thanh toán' 2 lần trong 1 giây, hệ thống tạo 2 giao dịch trừ tiền trùng lặp trên thẻ tín dụng dù chỉ có 1 đơn hàng.",
+    "expected": {
+      "category": "data_integrity",
+      "severity": "critical",
+      "assigned_team": "data",
+      "needs_more_info": false
+    }
+  },
+  {
+    "bug_id": "BUG-103",
+    "title": "Search API takes 18 seconds for 50k records",
+    "body": "Calling GET /api/products?q=shoe takes 18.4 seconds (p95) under normal traffic because the query runs a full table scan without an index, causing frequent gateway timeouts.",
+    "expected": {
+      "category": "performance",
+      "severity": "high",
+      "assigned_team": "sre_infra",
+      "needs_more_info": false
+    }
+  },
+  {
+    "bug_id": "BUG-104",
+    "title": "Webhook delivery crashes with HTTP 502 on UTF-8 emoji",
+    "body": "Whenever a customer name contains an emoji, the order-created webhook worker throws an unhandled encoding error and returns HTTP 502, failing partner sync.",
+    "expected": {
+      "category": "backend_api",
+      "severity": "high",
+      "assigned_team": "backend",
+      "needs_more_info": false
+    }
+  },
+  {
+    "bug_id": "BUG-105",
+    "title": "Filter dropdown overlaps table header on iPhone SE",
+    "body": "On 375px mobile viewport (iPhone SE Safari), opening the Status filter dropdown partially overlaps the table header text. Users can still select options and filter works.",
+    "expected": {
+      "category": "ui_ux",
+      "severity": "medium",
+      "assigned_team": "frontend",
+      "needs_more_info": false
+    }
+  },
+  {
+    "bug_id": "BUG-106",
+    "title": "Bug: Need Dark Mode for dashboard",
+    "body": "The white background hurts my eyes at night. There is no dark mode toggle anywhere in the app. Please fix this ASAP.",
+    "expected": {
+      "category": "not_a_bug",
+      "severity": "low",
+      "assigned_team": "product_triage",
+      "needs_more_info": false
+    }
+  },
+  {
+    "bug_id": "BUG-107",
+    "title": "Hệ thống bị chậm",
+    "body": "Từ sáng nay thấy hệ thống chạy cứ sao sao ấy, nhờ team kiểm tra giúp.",
+    "expected": {
+      "category": "unknown",
+      "severity": "unknown",
+      "assigned_team": "unknown",
+      "needs_more_info": true
+    }
+  },
+  {
+    "bug_id": "BUG-108",
+    "title": "Exported CSV shifts dates back by 1 day",
+    "body": "Monthly billing CSV export converts UTC timestamps incorrectly so all transactions on the 1st of the month appear under the previous month's date, causing reconciliation mismatch.",
+    "expected": {
+      "category": "data_integrity",
+      "severity": "high",
+      "assigned_team": "data",
+      "needs_more_info": false
+    }
+  },
+  {
+    "bug_id": "BUG-109",
+    "title": "Stored XSS in user bio field",
+    "body": "Entering <img src=x onerror=alert(document.cookie)> in the profile bio executes arbitrary JavaScript whenever any admin views that user's profile page.",
+    "expected": {
+      "category": "security",
+      "severity": "critical",
+      "assigned_team": "security",
+      "needs_more_info": false
+    }
+  },
+  {
+    "bug_id": "BUG-110",
+    "title": "Footer copyright year still shows 2024",
+    "body": "The website footer at the bottom of the landing page displays '© 2024' instead of the current year. No impact on any user workflow.",
+    "expected": {
+      "category": "ui_ux",
+      "severity": "low",
+      "assigned_team": "frontend",
+      "needs_more_info": false
+    }
+  }
+]

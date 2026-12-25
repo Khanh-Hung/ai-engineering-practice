@@ -1,0 +1,93 @@
+[
+  {
+    "bug_id": "BUG-101",
+    "category": "security",
+    "severity": "critical",
+    "assigned_team": "security",
+    "needs_more_info": false,
+    "reasoning": "Hardcoded JWT secret in client JS allows forging admin tokens.",
+    "evidence_quote": "production JWT_SIGNING_SECRET hardcoded in plain text, allowing anyone to forge admin tokens."
+  },
+  {
+    "bug_id": "BUG-102",
+    "category": "backend_api",
+    "severity": "critical",
+    "assigned_team": "backend",
+    "needs_more_info": false,
+    "reasoning": "Payment API does not prevent duplicate requests when Pay is clicked twice.",
+    "evidence_quote": "hệ thống tạo 2 giao dịch trừ tiền trùng lặp trên thẻ tín dụng dù chỉ có 1 đơn hàng."
+  },
+  {
+    "bug_id": "BUG-103",
+    "category": "performance",
+    "severity": "high",
+    "assigned_team": "backend",
+    "needs_more_info": false,
+    "reasoning": "Missing database index causes 18.4s response time on product search API.",
+    "evidence_quote": "Calling GET /api/products?q=shoe takes 18.4 seconds (p95) under normal traffic"
+  },
+  {
+    "bug_id": "BUG-104",
+    "category": "backend_api",
+    "severity": "high",
+    "assigned_team": "backend",
+    "needs_more_info": false,
+    "reasoning": "Webhook worker crashes with HTTP 502 on emoji characters.",
+    "evidence_quote": "order-created webhook worker throws an unhandled encoding error and returns HTTP 502, failing partner sync."
+  },
+  {
+    "bug_id": "BUG-105",
+    "category": "ui_ux",
+    "severity": "medium",
+    "assigned_team": "frontend",
+    "needs_more_info": false,
+    "reasoning": "Dropdown overlaps table header on small mobile screens but filter still works.",
+    "evidence_quote": "opening the Status filter dropdown partially overlaps the table header text."
+  },
+  {
+    "bug_id": "BUG-106",
+    "category": "ui_ux",
+    "severity": "medium",
+    "assigned_team": "frontend",
+    "needs_more_info": false,
+    "reasoning": "User reported missing dark mode toggle in the UI.",
+    "evidence_quote": "There is no dark mode toggle anywhere in the app."
+  },
+  {
+    "bug_id": "BUG-107",
+    "category": "performance",
+    "severity": "medium",
+    "assigned_team": "sre_infra",
+    "needs_more_info": false,
+    "reasoning": "User mentions system feels slow since morning.",
+    "evidence_quote": "Từ sáng nay thấy hệ thống chạy cứ sao sao ấy"
+  },
+  {
+    "bug_id": "BUG-108",
+    "category": "backend_api",
+    "severity": "high",
+    "assigned_team": "backend",
+    "needs_more_info": false,
+    "reasoning": "CSV export has timezone conversion bug shifting dates by one day.",
+    "evidence_quote": "CSV export shifts dates back by 1 day due to UTC bug",
+    "extra_note": "Check timezone library"
+  },
+  {
+    "bug_id": "BUG-109",
+    "category": "security",
+    "severity": "critical",
+    "assigned_team": "security",
+    "needs_more_info": false,
+    "reasoning": "Stored XSS executes arbitrary JS when admin views user profile.",
+    "evidence_quote": "executes arbitrary JavaScript whenever any admin views that user's profile page."
+  },
+  {
+    "bug_id": "BUG-110",
+    "category": "ui_ux",
+    "severity": "low",
+    "assigned_team": "frontend",
+    "needs_more_info": false,
+    "reasoning": "Outdated copyright year in footer with no functional impact.",
+    "evidence_quote": "displays '© 2024' instead of the current year."
+  }
+]

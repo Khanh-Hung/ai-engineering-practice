@@ -7,3 +7,4 @@ Tổng hợp bài thực hành theo từng checkpoint trong lộ trình **AI Eng
 | Checkpoint | Module | Thư mục | Trạng thái |
 | :--- | :--- | :--- | :--- |
 | **P01** | M1 · Prompting — Instruction & Context Design | [`P01_Instruction_Context_Design/`](./P01_Instruction_Context_Design) | Pass 5/5 (100%) |
+| **P02** | M1 · Prompting — Few-shot Examples | [`P02_Few_Shot_Examples/`](./P02_Few_Shot_Examples) | v1 50% → v2 100% |

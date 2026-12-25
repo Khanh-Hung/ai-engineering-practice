@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BugReportClassification",
+  "type": "object",
+  "required": [
+    "bug_id",
+    "category",
+    "severity",
+    "assigned_team",
+    "needs_more_info",
+    "reasoning",
+    "evidence_quote"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "bug_id": {
+      "type": "string",
+      "description": "ID của bug report, ví dụ: BUG-101"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "ui_ux",
+        "backend_api",
+        "security",
+        "performance",
+        "data_integrity",
+        "not_a_bug",
+        "unknown"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "unknown"]
+    },
+    "assigned_team": {
+      "type": "string",
+      "enum": [
+        "frontend",
+        "backend",
+        "security",
+        "sre_infra",
+        "data",
+        "product_triage",
+        "unknown"
+      ]
+    },
+    "needs_more_info": {
+      "type": "boolean",
+      "description": "true nếu báo cáo quá mơ hồ, thiếu thông tin tái hiện hoặc không đủ dữ liệu để phân loại"
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "Giải thích ngắn gọn 1-2 câu theo từng bước vì sao chọn category, severity và assigned_team"
+    },
+    "evidence_quote": {
+      "type": "string",
+      "description": "Trích dẫn nguyên văn từ nội dung bug report làm căn cứ phân loại"
+    }
+  }
+}

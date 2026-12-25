@@ -1,0 +1,92 @@
+[
+  {
+    "bug_id": "BUG-101",
+    "category": "security",
+    "severity": "critical",
+    "assigned_team": "security",
+    "needs_more_info": false,
+    "reasoning": "Exposing the production JWT signing secret in client-side JavaScript enables attackers to forge admin tokens, making this a critical security vulnerability for the security team.",
+    "evidence_quote": "reveals the production JWT_SIGNING_SECRET hardcoded in plain text, allowing anyone to forge admin tokens."
+  },
+  {
+    "bug_id": "BUG-102",
+    "category": "data_integrity",
+    "severity": "critical",
+    "assigned_team": "data",
+    "needs_more_info": false,
+    "reasoning": "Tạo 2 giao dịch trừ tiền trùng lặp cho cùng 1 đơn hàng gây sai lệch dữ liệu tài chính trực tiếp của khách hàng, thuộc nhóm data_integrity mức critical chuyển đội data.",
+    "evidence_quote": "hệ thống tạo 2 giao dịch trừ tiền trùng lặp trên thẻ tín dụng dù chỉ có 1 đơn hàng."
+  },
+  {
+    "bug_id": "BUG-103",
+    "category": "performance",
+    "severity": "high",
+    "assigned_team": "sre_infra",
+    "needs_more_info": false,
+    "reasoning": "A full table scan causing 18.4s p95 latency and gateway timeouts under normal traffic is a high-severity performance bottleneck routed to sre_infra.",
+    "evidence_quote": "takes 18.4 seconds (p95) under normal traffic because the query runs a full table scan without an index, causing frequent gateway timeouts."
+  },
+  {
+    "bug_id": "BUG-104",
+    "category": "backend_api",
+    "severity": "high",
+    "assigned_team": "backend",
+    "needs_more_info": false,
+    "reasoning": "An unhandled encoding error returning HTTP 502 breaks partner synchronization on the webhook worker, which is a high-severity backend_api issue for backend.",
+    "evidence_quote": "the order-created webhook worker throws an unhandled encoding error and returns HTTP 502, failing partner sync."
+  },
+  {
+    "bug_id": "BUG-105",
+    "category": "ui_ux",
+    "severity": "medium",
+    "assigned_team": "frontend",
+    "needs_more_info": false,
+    "reasoning": "The dropdown overlaps header text on 375px mobile viewports while remaining usable, classifying it as a medium-severity ui_ux layout bug for frontend.",
+    "evidence_quote": "opening the Status filter dropdown partially overlaps the table header text. Users can still select options and filter works."
+  },
+  {
+    "bug_id": "BUG-106",
+    "category": "not_a_bug",
+    "severity": "low",
+    "assigned_team": "product_triage",
+    "needs_more_info": false,
+    "reasoning": "Requesting a dark mode toggle that does not yet exist is a feature request rather than broken behavior, so it is classified as not_a_bug (low) for product_triage.",
+    "evidence_quote": "There is no dark mode toggle anywhere in the app. Please fix this ASAP."
+  },
+  {
+    "bug_id": "BUG-107",
+    "category": "unknown",
+    "severity": "unknown",
+    "assigned_team": "unknown",
+    "needs_more_info": true,
+    "reasoning": "Báo cáo chỉ mô tả chung chung 'chạy cứ sao sao ấy', thiếu màn hình cụ thể, số liệu độ trễ hay bước tái hiện nên chưa đủ dữ kiện phân loại và cần hỏi thêm thông tin.",
+    "evidence_quote": "Từ sáng nay thấy hệ thống chạy cứ sao sao ấy, nhờ team kiểm tra giúp."
+  },
+  {
+    "bug_id": "BUG-108",
+    "category": "data_integrity",
+    "severity": "high",
+    "assigned_team": "data",
+    "needs_more_info": false,
+    "reasoning": "Incorrect UTC conversion shifts billing transaction dates into the previous month and breaks financial reconciliation, which is a high-severity data_integrity issue for the data team.",
+    "evidence_quote": "converts UTC timestamps incorrectly so all transactions on the 1st of the month appear under the previous month's date, causing reconciliation mismatch."
+  },
+  {
+    "bug_id": "BUG-109",
+    "category": "security",
+    "severity": "critical",
+    "assigned_team": "security",
+    "needs_more_info": false,
+    "reasoning": "Stored XSS executing arbitrary JavaScript in an admin session compromises admin cookies/accounts, making it a critical security bug for the security team.",
+    "evidence_quote": "executes arbitrary JavaScript whenever any admin views that user's profile page."
+  },
+  {
+    "bug_id": "BUG-110",
+    "category": "ui_ux",
+    "severity": "low",
+    "assigned_team": "frontend",
+    "needs_more_info": false,
+    "reasoning": "An outdated copyright year in the landing page footer has no functional impact, so it is a low-severity ui_ux bug routed to frontend.",
+    "evidence_quote": "displays '© 2024' instead of the current year. No impact on any user workflow."
+  }
+]
