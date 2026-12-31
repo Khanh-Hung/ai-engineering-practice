@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "issue-search": {
+      "command": "python",
+      "args": ["G:/TrainingAI/BaiLam/T02_MCP_Architecture/issue_mcp_server.py"]
+    }
+  }
+}

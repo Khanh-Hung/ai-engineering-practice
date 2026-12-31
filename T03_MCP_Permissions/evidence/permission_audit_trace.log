@@ -1,0 +1,28 @@
+=== T03 MCP Permission & Security Audit Trace ===
+
+[PASS] TEST-1 Read-only allowed (get_issue)
+  trace:    trace_id=req_01 auth=[REDACTED_CREDENTIAL] tool=get_issue args={"issue_id": "ISS-101"} -> status=ALLOWED layer=server_exec detail=OK
+  response: {"call_id": "req_01", "tool": "get_issue", "status": "ALLOWED", "layer": "server_exec", "result": {"issue_id": "ISS-101", "state": "in_review"}}
+
+[PASS] TEST-2 Delete rejected by host deny rule
+  trace:    trace_id=req_02 auth=[REDACTED_CREDENTIAL] tool=delete_issue args={"issue_id": "ISS-101"} -> status=DENIED layer=host_policy detail=PERMISSION_DENIED
+  response: {"call_id": "req_02", "tool": "delete_issue", "status": "DENIED", "layer": "host_policy", "error_code": "PERMISSION_DENIED", "message": "Tool 'delete_issue' is explicitly denied by host policy.", "retryable": false}
+
+[PASS] TEST-3 Write pauses for human approval (ask)
+  trace:    trace_id=req_03 auth=[REDACTED_CREDENTIAL] tool=create_issue args={"title": "New bug"} -> status=PENDING_APPROVAL layer=host_hitl detail=HUMAN_APPROVAL_REQUIRED
+  response: {"call_id": "req_03", "tool": "create_issue", "status": "PENDING_APPROVAL", "layer": "host_hitl", "error_code": "HUMAN_APPROVAL_REQUIRED", "message": "Tool 'create_issue' requires explicit human approval before execution.", "retryable": false}
+
+[PASS] TEST-4 Even with human approval, read-only server scope rejects write
+  trace:    trace_id=req_04 auth=[REDACTED_CREDENTIAL] tool=create_issue args={"title": "New bug"} -> status=DENIED layer=server_oauth detail=INSUFFICIENT_SCOPE
+  response: {"call_id": "req_04", "tool": "create_issue", "status": "DENIED", "layer": "server_oauth", "error_code": "INSUFFICIENT_SCOPE", "message": "Tool 'create_issue' requires scope 'issues:write', token only has ['issues:read'].", "retryable": false}
+
+[PASS] TEST-5 Token passthrough / wrong audience rejected (anti-confused-deputy)
+  trace:    trace_id=req_05 auth=[REDACTED_CREDENTIAL] tool=get_issue args={"issue_id": "ISS-101"} -> status=DENIED layer=server_oauth detail=INVALID_AUDIENCE
+  response: {"call_id": "req_05", "tool": "get_issue", "status": "DENIED", "layer": "server_oauth", "error_code": "INVALID_AUDIENCE", "message": "Token audience 'https://billing-api.internal' does not match expected 'mcp://issue-connector.internal' (token passthrough blocked).", "retryable": false}
+
+[PASS] TEST-6 Unknown tool blocked by default-deny
+  trace:    trace_id=req_06 auth=[REDACTED_CREDENTIAL] tool=run_shell_cmd args={"cmd": "whoami"} -> status=DENIED layer=host_policy detail=PERMISSION_DENIED
+  response: {"call_id": "req_06", "tool": "run_shell_cmd", "status": "DENIED", "layer": "host_policy", "error_code": "PERMISSION_DENIED", "message": "Tool 'run_shell_cmd' is not in host allow-list (default deny).", "retryable": false}
+
+Credential Leak Scan (must be 0 leaks): PASS (0 credentials in trace)
+T03 Permission Gateway Status: PASS

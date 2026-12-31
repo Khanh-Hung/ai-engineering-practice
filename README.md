@@ -15,3 +15,6 @@ Tổng hợp bài thực hành theo từng checkpoint trong lộ trình **AI Eng
 | **S05** | M2 · Skill — Runtime, Tools & Permissions (`form-filler`) | [`S05_Skill_Runtime_Permissions/`](./S05_Skill_Runtime_Permissions) | 4/4 Security & Runtime PASS |
 | **S06** | M2 · Skill — Workflows & Feedback Loops (`test-case-generator`) | [`S06_Workflows_Feedback_Loops/`](./S06_Workflows_Feedback_Loops) | 3-Round Loop PASS + Log |
 | **S07** | M2 · Skill — Distribution & Lifecycle (`api-contract-testing`) | [`S07_Distribution_Lifecycle/`](./S07_Distribution_Lifecycle) | v1.1 → v1.2 via PR |
+| **T01** | M3 · Tool Calling — Tool Schemas | [`T01_Tool_Schemas/`](./T01_Tool_Schemas) | 7/7 Scenarios PASS |
+| **T02** | M3 · MCP — MCP Architecture (`issue-search-mcp-server`) | [`T02_MCP_Architecture/`](./T02_MCP_Architecture) | Client-Server PASS + Evidence |
+| **T03** | M3 · MCP — MCP Permissions (Read-only Connector) | [`T03_MCP_Permissions/`](./T03_MCP_Permissions) | 6/6 Denied/Allowed · 0 Leaks |

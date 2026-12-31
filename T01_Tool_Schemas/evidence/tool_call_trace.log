@@ -1,0 +1,47 @@
+=== T01 Tool Calling Trace (tool_use -> validate -> tool_result) ===
+
+--- 1. Valid call (tool_choice='auto', stop_reason='tool_use') ---
+  -> tool_use:    {"id": "call_01", "name": "get_issue_status", "input": {"issue_id": "ISS-101", "include_history": true}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_01", "is_error": false, "content": {"issue_id": "ISS-101", "title": "Fix UTF-8 encoding in CSV export", "status": "in_review", "priority": "high", "assignee": "minh.tran", "updated_at": "2026-12-29T09:15:00Z", "history": ["open -> in_progress", "in_progress -> in_review"]}}
+     check=PASS
+
+--- 2. Invalid input format -> is_error=True with actionable hint ---
+  -> tool_use:    {"id": "call_02", "name": "get_issue_status", "input": {"issue_id": "101", "extra_field": "bad"}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_02", "is_error": true, "content": {"error_code": "SCHEMA_VALIDATION_ERROR", "message": "Unexpected argument(s) not allowed by strict schema: ['extra_field'].; 'issue_id' value '101' does not match pattern ^ISS-\\d{3,4}$ (example: 'ISS-101').", "hint": "Fix the arguments to match input_schema and retry (max 2 attempts)."}}
+     check=PASS
+
+--- 3. Model self-corrects after reading is_error hint (retry 1/2 -> success) ---
+  -> tool_use:    {"id": "call_03", "name": "get_issue_status", "input": {"issue_id": "ISS-101"}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_03", "is_error": false, "content": {"issue_id": "ISS-101", "title": "Fix UTF-8 encoding in CSV export", "status": "in_review", "priority": "high", "assignee": "minh.tran", "updated_at": "2026-12-29T09:15:00Z"}}
+     check=PASS
+
+--- 4. Issue not found -> is_error=True with recovery hint ---
+  -> tool_use:    {"id": "call_04", "name": "get_issue_status", "input": {"issue_id": "ISS-999"}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_04", "is_error": true, "content": {"error_code": "ISSUE_NOT_FOUND", "message": "Issue 'ISS-999' does not exist.", "hint": "Verify the issue_id with the user or call list_issues_by_assignee."}}
+     check=PASS
+
+--- 5. Hallucinated unknown tool -> blocked by schema validator ---
+  -> tool_use:    {"id": "call_05", "name": "delete_all_issues", "input": {}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_05", "is_error": true, "content": {"error_code": "SCHEMA_VALIDATION_ERROR", "message": "Unknown tool 'delete_all_issues'. Allowed tools: ['get_issue_status', 'list_issues_by_assignee'].", "hint": "Fix the arguments to match input_schema and retry (max 2 attempts)."}}
+     check=PASS
+
+--- 6. Parallel tool calls in one turn (2 tool_use blocks) ---
+  -> tool_use:    {"id": "call_06a", "name": "get_issue_status", "input": {"issue_id": "ISS-102"}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_06a", "is_error": false, "content": {"issue_id": "ISS-102", "title": "Add rate limit on /forgot-password", "status": "open", "priority": "critical", "assignee": "lan.nguyen", "updated_at": "2026-12-30T08:00:00Z"}}
+     check=PASS
+  -> tool_use:    {"id": "call_06b", "name": "list_issues_by_assignee", "input": {"assignee": "minh.tran", "limit": 5}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_06b", "is_error": false, "content": {"assignee": "minh.tran", "count": 2, "issues": [{"issue_id": "ISS-101", "title": "Fix UTF-8 encoding in CSV export", "status": "in_review", "priority": "high", "assignee": "minh.tran", "updated_at": "2026-12-29T09:15:00Z"}, {"issue_id": "ISS-103", "title": "Optimize product search index", "status": "done", "priority": "medium", "assignee": "minh.tran", "updated_at": "2026-12-28T16:40:00Z"}]}}
+     check=PASS
+
+--- 7. Infinite-loop guard (3rd identical failing call -> LOOP_LIMIT_EXCEEDED) ---
+  -> tool_use:    {"id": "call_07a", "name": "get_issue_status", "input": {"issue_id": "BAD"}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_07a", "is_error": true, "content": {"error_code": "SCHEMA_VALIDATION_ERROR", "message": "'issue_id' value 'BAD' does not match pattern ^ISS-\\d{3,4}$ (example: 'ISS-101').", "hint": "Fix the arguments to match input_schema and retry (max 2 attempts)."}}
+     check=PASS
+  -> tool_use:    {"id": "call_07b", "name": "get_issue_status", "input": {"issue_id": "BAD"}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_07b", "is_error": true, "content": {"error_code": "SCHEMA_VALIDATION_ERROR", "message": "'issue_id' value 'BAD' does not match pattern ^ISS-\\d{3,4}$ (example: 'ISS-101').", "hint": "Fix the arguments to match input_schema and retry (max 2 attempts)."}}
+     check=PASS
+  -> tool_use:    {"id": "call_07c", "name": "get_issue_status", "input": {"issue_id": "BAD"}}
+  <- tool_result: {"type": "tool_result", "tool_use_id": "call_07c", "is_error": true, "content": {"error_code": "LOOP_LIMIT_EXCEEDED", "message": "Identical call 'get_issue_status' repeated 3 times.", "hint": "Stop retrying the same call; change arguments or report the failure to the user."}}
+     check=PASS
+
+T01 Self-Check Status: PASS (all 7 scenarios verified)

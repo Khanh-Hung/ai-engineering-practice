@@ -1,0 +1,31 @@
+=== T02 Real MCP Client <-> Server Session (JSON-RPC 2.0 over stdio) ===
+
+1. [initialize] Capability negotiation:
+   serverInfo={'name': 'issue-search-mcp-server', 'version': '1.0.0'} | capabilities={'tools': {}, 'resources': {}, 'prompts': {}}
+2. [tools/list]     ['search_issues', 'get_issue']
+3. [resources/list] ['issues://schema', 'issues://stats']
+4. [prompts/list]   ['triage_issue']
+
+5. [tools/call search_issues('CSV')] -> {'isError': False, 'content': [{'type': 'text', 'text': '{"count": 2, "issues": [{"issue_id": "ISS-101", "title": "Fix UTF-8 encoding in CSV export", "status": "in_review", "priority": "high", "assignee": "minh.tran", "labels": ["export", "csv", "backend"]}, {"issue_id": "ISS-104", "title": "CSV import skips duplicate emails without summary download", "status": "open", "priority": "high", "assignee": "an.pham", "labels": ["import", "csv", "validation"]}]}'}]}
+6. [tools/call get_issue('ISS-102')] -> {'isError': False, 'content': [{'type': 'text', 'text': '{"issue_id": "ISS-102", "title": "Add rate limit on /forgot-password endpoint", "status": "open", "priority": "critical", "assignee": "lan.nguyen", "labels": ["security", "auth"]}'}]}
+7. [tools/call invalid limit=999]    -> {'isError': True, 'content': [{'type': 'text', 'text': "Validation error: 'limit' must be an integer between 1 and 20."}]}
+
+8. [resources/read issues://schema]  -> {"fields": ["issue_id", "title", "status", "priority", "assignee", "labels"], "status_enum": ["open", "in_review", "done"], "priority_enum": ["critical", "high", "medium", "low"]}
+9. [prompts/get triage_issue]        -> Call `get_issue` for ISS-102, check `issues://schema`, and summarize priority, impact, and recommended next action in 3 concise bullet points.
+
+=== Server stderr logs (cleanly separated from JSON-RPC stdout) ===
+[issue-mcp-server] Started JSON-RPC 2.0 MCP server on stdio.
+[issue-mcp-server] Received method=initialize id=1
+[issue-mcp-server] Received method=notifications/initialized id=None
+[issue-mcp-server] Client initialization complete.
+[issue-mcp-server] Received method=tools/list id=2
+[issue-mcp-server] Received method=resources/list id=3
+[issue-mcp-server] Received method=prompts/list id=4
+[issue-mcp-server] Received method=tools/call id=5
+[issue-mcp-server] Received method=tools/call id=6
+[issue-mcp-server] Received method=tools/call id=7
+[issue-mcp-server] Received method=resources/read id=8
+[issue-mcp-server] Received method=prompts/get id=9
+[issue-mcp-server] stdin closed; shutting down.
+
+T02 MCP Client-Server Check: PASS

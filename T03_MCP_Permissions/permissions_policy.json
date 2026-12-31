@@ -1,0 +1,26 @@
+{
+  "connector_name": "issue-connector-readonly",
+  "precedence": ["deny", "ask", "allow"],
+  "host_rules": {
+    "allow": ["search_issues", "get_issue"],
+    "ask": ["create_issue", "add_comment"],
+    "deny": ["delete_issue", "drop_project", "export_secrets"]
+  },
+  "server_oauth_policy": {
+    "protocol": "OAuth 2.1",
+    "expected_audience": "mcp://issue-connector.internal",
+    "forbid_token_passthrough": true,
+    "tool_required_scopes": {
+      "search_issues": "issues:read",
+      "get_issue": "issues:read",
+      "create_issue": "issues:write",
+      "add_comment": "issues:write",
+      "delete_issue": "issues:delete"
+    }
+  },
+  "retry_policy": {
+    "transient_429_5xx": "exponential_backoff_jitter_max_3",
+    "validation_error": "is_error_max_2",
+    "auth_or_permission_error": "no_retry_escalate"
+  }
+}
