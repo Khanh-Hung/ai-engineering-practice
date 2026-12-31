@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "query": "What is the current status of ISS-101?", "expected_tool": "get_issue_status", "expected_args": {"issue_id": "ISS-101"}},
+  {"id": "Q02", "query": "Check status and history for issue ISS-102", "expected_tool": "get_issue_status", "expected_args": {"issue_id": "ISS-102", "include_history": true}},
+  {"id": "Q03", "query": "Show me all open issues assigned to minh.tran", "expected_tool": "list_issues_by_assignee", "expected_args": {"assignee": "minh.tran", "status": "open"}},
+  {"id": "Q04", "query": "List top 5 tickets for lan.nguyen", "expected_tool": "list_issues_by_assignee", "expected_args": {"assignee": "lan.nguyen", "limit": 5}},
+  {"id": "Q05", "query": "Find all issues related to CSV export", "expected_tool": "search_issues", "expected_args": {"query": "CSV"}},
+  {"id": "Q06", "query": "Search open security issues", "expected_tool": "search_issues", "expected_args": {"query": "security", "status": "open"}},
+  {"id": "Q07", "query": "Kiểm tra giúp mình trạng thái ticket ISS-103", "expected_tool": "get_issue_status", "expected_args": {"issue_id": "ISS-103"}},
+  {"id": "Q08", "query": "Tìm các issue có từ khóa database", "expected_tool": "search_issues", "expected_args": {"query": "database"}},
+  {"id": "Q09", "query": "Xem danh sách ticket in_review của minh.tran", "expected_tool": "list_issues_by_assignee", "expected_args": {"assignee": "minh.tran", "status": "in_review"}},
+  {"id": "Q10", "query": "Explain what JSON-RPC 2.0 is in MCP", "expected_tool": "none", "expected_args": {}},
+  {"id": "Q11", "query": "How does OAuth 2.1 audience binding work?", "expected_tool": "none", "expected_args": {}},
+  {"id": "Q12", "query": "Summarize the difference between stdio and Streamable HTTP", "expected_tool": "none", "expected_args": {}}
+]
